@@ -7,11 +7,23 @@ const VaultXTokenModule = require("../ignition/modules/VaultXToken");
 async function main() {
     console.log("Starting deployment...");
 
+    // Remove previous local Ignition deployment state
+    const ignitionDeploymentsPath = path.join(
+        __dirname,
+        "../ignition/deployments"
+    );
+
+    if (fs.existsSync(ignitionDeploymentsPath)) {
+        fs.rmSync(ignitionDeploymentsPath, {
+            recursive: true,
+            force: true
+        });
+
+        console.log("Previous Ignition deployments removed");
+    }
+
     const { vaultXToken } = await hre.ignition.deploy(
-        VaultXTokenModule,
-        {
-            deploymentId: "vaultx-local"
-        }
+        VaultXTokenModule
     );
 
     console.log("Ignition deployment completed");
@@ -23,6 +35,12 @@ async function main() {
     const code = await hre.ethers.provider.getCode(contractAddress);
 
     console.log("Contract code:", code);
+
+    if (code === "0x") {
+        throw new Error(
+            `Deployment failed. No contract code found at ${contractAddress}`
+        );
+    }
 
     const [deployer] = await hre.ethers.getSigners();
 
