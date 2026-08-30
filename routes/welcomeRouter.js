@@ -5,7 +5,7 @@ const { ErrorBody, ResponseBody, responseHandler } = require("../utils");
 
 router.get("/", async (req, res, next) => {
   try {
-    let responseBody = new ResponseBody("Welcome to Cert Verify Contract  server", false, { status: "Success" });
+    let responseBody = new ResponseBody("Server is running...", false, { status: "Success" });
     responseHandler(res, next, responseBody);
   } catch (error) {
     console.log(error);

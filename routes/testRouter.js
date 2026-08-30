@@ -5,7 +5,7 @@ const { ErrorBody, ResponseBody, responseHandler } = require("../utils");
 
 router.get("/", async (req, res, next) => {
   try {
-    let responseBody = new ResponseBody("Welcome to test routing", false, {
+    let responseBody = new ResponseBody("test routing", false, {
       status: "Success",
     });
     responseHandler(res, next, responseBody);
