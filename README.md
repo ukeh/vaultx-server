@@ -8,6 +8,27 @@ Backend server for interacting with the **VaultXToken (VTX)** smart contract usi
 * npm
 * Hardhat
 
+## Environment Variables
+
+Create a `.env` file in the project root:
+
+```env
+# Development
+
+NODE_ENV=development
+PORT=3000
+RPC_URL=http://127.0.0.1:8545
+```
+
+### Environment Variable Description
+
+| Variable   | Description                               |
+| ---------- | ----------------------------------------- |
+| `NODE_ENV` | Application environment                   |
+| `PORT`     | Port on which the Node.js server runs     |
+| `RPC_URL`  | RPC endpoint of the Hardhat local network |
+
+
 ## Installation
 
 Install the project dependencies:
@@ -86,25 +107,6 @@ The API returns information about the deployed VaultXToken contract, including:
 * Minting status
 * Owner address
 
-## Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
-# Development
-
-NODE_ENV=development
-PORT=3000
-RPC_URL=http://127.0.0.1:8545
-```
-
-### Environment Variable Description
-
-| Variable   | Description                               |
-| ---------- | ----------------------------------------- |
-| `NODE_ENV` | Application environment                   |
-| `PORT`     | Port on which the Node.js server runs     |
-| `RPC_URL`  | RPC endpoint of the Hardhat local network |
 
 ## Project Workflow
 
